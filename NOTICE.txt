@@ -1,0 +1,29 @@
+Directory Surfer - licences and notices
+=======================================
+
+Directory Surfer is a file manager for AROS (SanpOS, x86_64 ABIv11).
+Copyright (C) 2026 NAZMERTSdev (Matt Ertas).
+
+1. Directory Surfer - PolyForm Noncommercial License 1.0.0 (file LICENSE)
+   Free to read, use, copy, change and share for noncommercial purposes. Not for sale or commercial use.
+   Additional Terms in LICENSE: free distros may include it; the name "Directory Surfer" and the credit
+   stay unchanged; modifications must be published under the same licence. This is "source-available",
+   not OSI open source.
+   The archive code (ZIP, TAR, GZ, LhA/LZH), the hashes (MD5, SHA-256, CRC-32) and the picture decoders
+   (PNG, JPEG, GIF, BMP) are written for Directory Surfer; no outside library is built in.
+   The icons and pictures in the headers (wb_icon.h, zip_icon.h, builtin_drawer.h, builtin_tag.h,
+   surfer_icon.h, drawer_icon.h, selficon.h) were made for SanpOS.
+
+2. Open Sans (osfont.h) - Apache License 2.0
+   Copyright Steve Matteson / Google. Licence text: licenses/Apache-2.0.txt. This file keeps its own
+   licence and is not under the PolyForm licence.
+
+3. Programs it can call (not included)
+   For RAR, 7z, LZX and some other formats, Directory Surfer runs UnRAR, 7za, LhA or UnArc if you have
+   installed them. They are not part of this repository and keep their own licences.
+
+4. AROS
+   It is built against the AROS SDK (AROS Public License 1.1, https://aros.org). It does not contain AROS source code.
+
+5. Trademarks
+   Not affiliated with or endorsed by the AROS project or any other project named here.

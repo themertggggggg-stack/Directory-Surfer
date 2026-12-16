@@ -1,0 +1,112 @@
+.KEY dummy
+; Installs / updates Directory Surfer (v7: zip, unzip and more from the right-click menu).
+; Run it from the drawer it came in:   Execute InstallSurfer
+; 1. Every copy of DirectorySurfer found in the usual places is replaced by this new one (so the old one can not
+;    be started by mistake). 2. If none is found, it is installed to SYS:Tools. 3. A Workbench shortcut is added.
+IF NOT EXISTS DirectorySurfer
+  Echo "DirectorySurfer not found next to InstallSurfer."
+  Quit 10
+ENDIF
+Set surfer_done 0
+
+; --- replace the copies that are already installed -------------------------------------------------------------
+IF EXISTS SYS:Tools/DirectorySurfer
+  Copy DirectorySurfer SYS:Tools/DirectorySurfer
+  Protect SYS:Tools/DirectorySurfer +e
+  Set surfer_done 1
+  Echo "Updated SYS:Tools/DirectorySurfer"
+ENDIF
+IF EXISTS SYS:Utilities/DirectorySurfer
+  Copy DirectorySurfer SYS:Utilities/DirectorySurfer
+  Protect SYS:Utilities/DirectorySurfer +e
+  Set surfer_done 1
+  Echo "Updated SYS:Utilities/DirectorySurfer"
+ENDIF
+IF EXISTS SYS:Programs/DirectorySurfer
+  Copy DirectorySurfer SYS:Programs/DirectorySurfer
+  Protect SYS:Programs/DirectorySurfer +e
+  Set surfer_done 1
+  Echo "Updated SYS:Programs/DirectorySurfer"
+ENDIF
+IF EXISTS SanpOS:Programs/DirectorySurfer
+  Copy DirectorySurfer SanpOS:Programs/DirectorySurfer
+  Protect SanpOS:Programs/DirectorySurfer +e
+  Set surfer_done 1
+  Echo "Updated SanpOS:Programs/DirectorySurfer"
+ENDIF
+IF EXISTS SYS:Extras/Utilities/DirectorySurfer
+  Copy DirectorySurfer SYS:Extras/Utilities/DirectorySurfer
+  Protect SYS:Extras/Utilities/DirectorySurfer +e
+  Set surfer_done 1
+  Echo "Updated SYS:Extras/Utilities/DirectorySurfer"
+ENDIF
+IF EXISTS SYS:C/DirectorySurfer
+  Copy DirectorySurfer SYS:C/DirectorySurfer
+  Protect SYS:C/DirectorySurfer +e
+  Set surfer_done 1
+  Echo "Updated SYS:C/DirectorySurfer"
+ENDIF
+IF EXISTS SYS:DirectorySurfer
+  Copy DirectorySurfer SYS:DirectorySurfer
+  Protect SYS:DirectorySurfer +e
+  Set surfer_done 1
+  Echo "Updated SYS:DirectorySurfer"
+ENDIF
+IF EXISTS RAM:DirectorySurfer
+  Copy DirectorySurfer RAM:DirectorySurfer
+  Protect RAM:DirectorySurfer +e
+  Set surfer_done 1
+  Echo "Updated RAM:DirectorySurfer"
+ENDIF
+IF EXISTS C:DirectorySurfer
+  Copy DirectorySurfer C:DirectorySurfer
+  Protect C:DirectorySurfer +e
+  Set surfer_done 1
+  Echo "Updated C:DirectorySurfer"
+ENDIF
+
+; --- or install it fresh ---------------------------------------------------------------------------------------
+IF NOT EXISTS SYS:Tools/DirectorySurfer
+  IF "$surfer_done" EQ "0"
+    Copy DirectorySurfer SYS:Tools/DirectorySurfer
+    Protect SYS:Tools/DirectorySurfer +e
+    Echo "Installed SYS:Tools/DirectorySurfer"
+  ENDIF
+ENDIF
+
+; --- its icon (the program also writes its own icon again if it is ever missing) ---------------------------------
+IF EXISTS DirectorySurfer.info
+  IF EXISTS SYS:Tools/DirectorySurfer
+    Copy DirectorySurfer.info SYS:Tools/DirectorySurfer.info
+  ENDIF
+  IF EXISTS SYS:Utilities/DirectorySurfer
+    Copy DirectorySurfer.info SYS:Utilities/DirectorySurfer.info
+  ENDIF
+  IF EXISTS SYS:Programs/DirectorySurfer
+    Copy DirectorySurfer.info SYS:Programs/DirectorySurfer.info
+  ENDIF
+  IF EXISTS SanpOS:Programs/DirectorySurfer
+    Copy DirectorySurfer.info SanpOS:Programs/DirectorySurfer.info
+  ENDIF
+  IF EXISTS SYS:Extras/Utilities/DirectorySurfer
+    Copy DirectorySurfer.info SYS:Extras/Utilities/DirectorySurfer.info
+  ENDIF
+ENDIF
+
+; --- Workbench shortcut (only if the Tools copy exists and there is none yet) -----------------------------------
+IF EXISTS SYS:Tools/DirectorySurfer
+  IF NOT EXISTS SYS:.backdrop
+    Echo ":Tools/DirectorySurfer" >SYS:.backdrop
+  ELSE
+    Search >NIL: SYS:.backdrop "Tools/DirectorySurfer" QUIET
+    IF WARN
+      Echo ":Tools/DirectorySurfer" >>SYS:.backdrop
+    ENDIF
+  ENDIF
+ENDIF
+
+Echo ""
+Echo "Directory Surfer v7 is installed. In Wanderer choose Update all (or restart Wanderer) so the Workbench"
+Echo "icon refreshes. Right-click files in Directory Surfer: Zip / Archive... -> Add to Zip, Extract here."
+Echo "RAR, LhA and 7z extraction needs a helper (UnRAR, LhA or 7za) in C: or SYS:Tools."
+Unset surfer_done
