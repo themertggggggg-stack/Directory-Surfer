@@ -1,7 +1,6 @@
 /*
- * Directory Surfer - Copyright (c) 2026 NAZMERTSdev (Matt Ertas)
- * Licensed under the PolyForm Noncommercial License 1.0.0 (see LICENSE).
- * Required Notice: Copyright (c) 2026 NAZMERTSdev (Matt Ertas)
+ * Directory Surfer - Copyright (c) 2026 Nazmi Mert Ertas (Matt Ertas)
+ * Licensed under the AROS Public License 1.1 (see LICENSE).
  */
 /* wallcol.c - the colours of the Workbench wallpaper, for the start-file outline.
    The wallpaper is found the way the SanpOS bars find it: Wanderer's own settings (ENV:SYS/Wanderer/global.prefs), then the picture is read through

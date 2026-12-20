@@ -1,7 +1,6 @@
 /*
- * Directory Surfer - Copyright (c) 2026 NAZMERTSdev (Matt Ertas)
- * Licensed under the PolyForm Noncommercial License 1.0.0 (see LICENSE).
- * Required Notice: Copyright (c) 2026 NAZMERTSdev (Matt Ertas)
+ * Directory Surfer - Copyright (c) 2026 Nazmi Mert Ertas (Matt Ertas)
+ * Licensed under the AROS Public License 1.1 (see LICENSE).
  */
 /* imgdec.h - small picture decoders for the preview (portable C): PNG, JPEG (baseline and progressive), GIF (first frame), BMP */
 #ifndef IMGDEC_H

@@ -1,7 +1,6 @@
 /*
- * Directory Surfer - Copyright (c) 2026 NAZMERTSdev (Matt Ertas)
- * Licensed under the PolyForm Noncommercial License 1.0.0 (see LICENSE).
- * Required Notice: Copyright (c) 2026 NAZMERTSdev (Matt Ertas)
+ * Directory Surfer - Copyright (c) 2026 Nazmi Mert Ertas (Matt Ertas)
+ * Licensed under the AROS Public License 1.1 (see LICENSE).
  */
 /* arc_zune.c - the Compress / Decompress window of Directory Surfer: a Zune (MUI) window of its own with a big zip icon.
    Compress:    choose the format (LhA is the default), the name and an optional password.

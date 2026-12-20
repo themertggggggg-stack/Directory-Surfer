@@ -1,0 +1,6 @@
+*.iso
+*.zip
+*.o
+obj/
+err.txt
+*.log

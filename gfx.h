@@ -1,7 +1,6 @@
 /*
- * Directory Surfer - Copyright (c) 2026 NAZMERTSdev (Matt Ertas)
- * Licensed under the PolyForm Noncommercial License 1.0.0 (see LICENSE).
- * Required Notice: Copyright (c) 2026 NAZMERTSdev (Matt Ertas)
+ * Directory Surfer - Copyright (c) 2026 Nazmi Mert Ertas (Matt Ertas)
+ * Licensed under the AROS Public License 1.1 (see LICENSE).
  */
 /* gfx.h - drawing interface used by the Directory Surfer UI.  Shapes are drawn by a portable software
  * renderer (anti-aliased, into an RGB buffer); text and presenting to the screen are platform code. */

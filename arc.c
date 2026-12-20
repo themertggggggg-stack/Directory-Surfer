@@ -1,7 +1,6 @@
 /*
- * Directory Surfer - Copyright (c) 2026 NAZMERTSdev (Matt Ertas)
- * Licensed under the PolyForm Noncommercial License 1.0.0 (see LICENSE).
- * Required Notice: Copyright (c) 2026 NAZMERTSdev (Matt Ertas)
+ * Directory Surfer - Copyright (c) 2026 Nazmi Mert Ertas (Matt Ertas)
+ * Licensed under the AROS Public License 1.1 (see LICENSE).
  */
 /* arc.c - archive support for Directory Surfer (portable C: uses only fsys.h, stdio, string, stdlib, time).
  *   Built in:   ZIP create/extract (stored + deflate), TAR, TAR.GZ/TGZ, GZ extract.
@@ -39,7 +38,7 @@ static const char *OnlyRel(const char *name)      /* NULL if name is not the wan
     ls = strrchr(onlyPrefix, '/');
     return name + (ls ? (size_t)(ls - onlyPrefix) + 1 : 0);
 }
-static long DosToAmiga(unsigned dd, unsigned dt, long *mins)   /* DOS date/time -> AmigaDOS days since 1978-01-01 and minutes */
+static long DosToAros(unsigned dd, unsigned dt, long *mins)   /* DOS date/time -> AROS DOS days since 1978-01-01 and minutes */
 {
     long y = 1980 + (long)(dd >> 9), m = (long)((dd >> 5) & 15), d = (long)(dd & 31), era, yoe, doy, doe, days;
     if (m < 1 || m > 12) m = 1; if (d < 1) d = 1;
@@ -432,7 +431,7 @@ static int ZipExtract(const char *arc, const char *dest, char *err, int es)
         memcpy(name, p + 46, nlen); name[nlen] = 0;
         isdir = nlen && name[nlen - 1] == '/';
         if (listCb) {
-            long mn, dy = DosToAmiga(Le16(p + 14), Le16(p + 12), &mn);
+            long mn, dy = DosToAros(Le16(p + 14), Le16(p + 12), &mn);
             if (!(isdir && IsRootName(name))) listCb(listUd, name, isdir, usize, dy, mn);
             continue;
         }

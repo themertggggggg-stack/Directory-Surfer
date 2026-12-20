@@ -1,7 +1,6 @@
 /*
- * Directory Surfer - Copyright (c) 2026 NAZMERTSdev (Matt Ertas)
- * Licensed under the PolyForm Noncommercial License 1.0.0 (see LICENSE).
- * Required Notice: Copyright (c) 2026 NAZMERTSdev (Matt Ertas)
+ * Directory Surfer - Copyright (c) 2026 Nazmi Mert Ertas (Matt Ertas)
+ * Licensed under the AROS Public License 1.1 (see LICENSE).
  */
 /* fsys.h - file system access for Directory Surfer (AROS DOS in fs_aros.c, POSIX mock in fs_host.c) */
 #ifndef FSYS_H
@@ -11,7 +10,7 @@ typedef struct {
     int  dir;                 /* 1 = folder */
     int  exe;                 /* has the executable bit */
     unsigned long long size;
-    long days, mins, ticks;   /* AmigaDOS DateStamp */
+    long days, mins, ticks;   /* AROS DOS DateStamp */
     int  tag;                 /* colour tag 0..6 (kept in the file comment as "[tag:red]") */
 } FEntry;
 static const char *const FS_TAGNAMES[7] = { "", "red", "orange", "yellow", "green", "blue", "purple" };

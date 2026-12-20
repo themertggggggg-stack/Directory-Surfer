@@ -1,11 +1,10 @@
 /*
- * Directory Surfer - Copyright (c) 2026 NAZMERTSdev (Matt Ertas)
- * Licensed under the PolyForm Noncommercial License 1.0.0 (see LICENSE).
- * Required Notice: Copyright (c) 2026 NAZMERTSdev (Matt Ertas)
+ * Directory Surfer - Copyright (c) 2026 Nazmi Mert Ertas (Matt Ertas)
+ * Licensed under the AROS Public License 1.1 (see LICENSE).
  */
 /* lha.inc - built-in LhA / LZH (-lh0- -lh4- -lh5- -lh6- -lh7-): extract and create, no helper program needed.
    Included by arc.c (it uses the helpers there).  Header levels 0, 1 and 2 are read; level 0 is written.
-   -lh5- is what the Amiga LhA makes: 8 KB window, matches of 3..256 bytes, canonical Huffman codes per block. */
+   -lh5- is what the original LhA makes: 8 KB window, matches of 3..256 bytes, canonical Huffman codes per block. */
 
 /* ------------------------------------------------------------------ crc16 (poly 0xA001, init 0) */
 static unsigned short crc16t[256]; static int crc16ok;
@@ -239,7 +238,7 @@ static int LhaExtract(const char *arc, const char *dest, char *err, int es)
         if (listCb) {
             long mn = 0, dy = 0;
             if (lvl == 2) { dy = (long)(ts / 86400UL); mn = (long)((ts % 86400UL) / 60UL); dy -= 2922; }        /* unix time */
-            else dy = DosToAmiga((unsigned)(ts >> 16), (unsigned)(ts & 0xFFFF), &mn);
+            else dy = DosToAros((unsigned)(ts >> 16), (unsigned)(ts & 0xFFFF), &mn);
             if (!(isdir && IsRootName(name))) listCb(listUd, name, isdir, orig, dy, mn);
         }
         else if (onlyPrefix) { const char *r = OnlyRel(name); if (!r) skipEntry = 1; else memmove(name, r, strlen(r) + 1); }

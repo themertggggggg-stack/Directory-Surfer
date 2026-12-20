@@ -22,11 +22,6 @@ In SanpOS, open the ISO drawer in a Shell and run `Execute InstallSurfer`.
 
 ## Licence
 
-PolyForm Noncommercial License 1.0.0 plus Additional Terms (file `LICENSE`):
-
-- Free to use, study and change. No selling, no commercial use.
-- Free (no-charge) distros, including AROS-based ones, may ship it, modified or not.
-- The name **Directory Surfer** and the credit to NAZMERTSdev (Matt Ertas) must stay.
-- If you distribute a modified version you must publish your changes under the same licence.
+AROS Public License 1.1 (file `LICENSE`). Copyright (c) 2026 Nazmi Mert Ertas (Matt Ertas).
 
 Open Sans (Apache-2.0) in `osfont.h`. See `NOTICE.txt`.
